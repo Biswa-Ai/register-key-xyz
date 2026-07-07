@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITANIC NETWORK</title>
+    <style>
+        :root {
+            --bg-purple: #130624;
+            --card-dark: #1e0b36;
+            --accent-yellow: #ffd700;
+            --btn-blue: #007bff;
+            --btn-green: #28a745;
+            --text-light: #ffffff;
+        }
+        
+        body, html {
+            background-color: var(--bg-purple);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Navigation System Bar */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background: rgba(0,0,0,0.85);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 14px;
+            box-sizing: border-box;
+            z-index: 9999;
+        }
+        .meta-info { display: flex; flex-direction: column; }
+        .meta-info span:first-child { font-weight: bold; }
+        .meta-info span:last-child { font-size: 11px; color: #a291b8; }
+
+        /* Absolute Layout Viewport */
+        .main-application-viewport {
+            margin-top: 55px;
+            padding: 20px 16px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: calc(100vh - 55px);
+        }
+
+        /* Video Replica Card Layout */
+        .white-card {
+            background: #ffffff;
+            color: #333333;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+        }
+        .white-card h2 { color: var(--btn-blue); font-size: 22px; margin: 0 0 12px 0; font-weight: 700; text-align: center; }
+        .white-card p { font-size: 13.5px; color: #555555; line-height: 1.5; margin: 0 0 18px 0; text-align: center; }
+
+        /* Dynamic Engine Panels */
+        .standard-panel {
+            width: 100%;
+            max-width: 360px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        .standard-panel.active { display: flex; }
+
+        /* Video Dynamic Elements styling */
+        .progress-container { width: 100%; margin-bottom: 18px; }
+        .progress-text { font-size: 12px; color: #888888; font-weight: 600; margin-bottom: 6px; }
+        .progress-track { width: 100%; height: 6px; background: #eeeeee; border-radius: 10px; overflow: hidden; }
+        .progress-fluid-bar { width: 12.5%; height: 100%; background: var(--btn-blue); transition: width 0.3s ease; }
+
+        .security-banner {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Buttons Control Panel Engine */
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-sizing: border-box;
+        }
+        .btn-primary { background-color: var(--btn-blue); color: white; }
+        .btn-disabled { background-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.4); cursor: not-allowed; }
+        .btn-warning { background-color: var(--accent-yellow); color: #000000; }
+        .btn-success { background-color: var(--btn-green); color: white; }
+
+        /* Full Overlay Gate */
+        .cf-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff;
+            color: #000000;
+            z-index: 99999;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 40px 24px;
+            box-sizing: border-box;
+        }
+
+        /* Native Video Styles for Ad Space */
+        .gringo-box-header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .ad-placement-box {
+            background: linear-gradient(135deg, #2e1154 0%, #17072b 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        /* Spinners */
+        .spinner-circle {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid #ffffff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            animation: spin 0.8s linear infinite;
+        }
+        .cf-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #333333;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .scroll-spacer {
+            width: 100%;
+            height: 250px;
+            margin: 10px 0;
+            background: linear-gradient(rgba(255,255,255,0.01), rgba(255,255,255,0.03));
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-navbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span>✕</span>
+            <div class="meta-info">
+                <span id="nav-header-route">Processo de Registro</span>
+                <span>titenic-injector.site</span>
+            </div>
+        </div>
+        <div style="display:flex; gap:16px; font-size:16px; color:#b3a2c7;">
+            <span>🔀</span><span>⋮</span>
+        </div>
+    </div>
+
+    <div id="cf-gate-layer" class="cf-overlay">
+        <h1 style="font-size: 26px; margin: 0 0 4px 0; font-weight: 700;">movegames.net</h1>
+        <h3 style="font-size: 18px; color: #333333; margin: 0 0 12px 0; font-weight: 500;">Performing security verification</h3>
+        <p style="font-size: 14px; color: #666666; margin: 0 0 30px 0; line-height: 1.5;">This website uses a security service to protect against malicious bots.</p>
+        <div id="cf-loading-box"><div class="cf-spinner"></div></div>
+        <div id="cf-success-box" style="display:none; color: #2e7d32; font-weight: 500; font-size: 15px;">✓ Verification successful. Redirecting...</div>
+    </div>
+
+    <div class="main-application-viewport">
+
+        <div id="panel-gateway" class="standard-panel active">
+            <div class="white-card">
+                <div class="progress-container">
+                    <div class="progress-text" id="stage-counter-index">Progresso: Etapa 1 de 8</div>
+                    <div class="progress-track">
+                        <div id="progress-bar-fluid" class="progress-fluid-bar"></div>
+                    </div>
+                </div>
+
+                <h2 id="card-step-title">Primeiro Passo</h2>
+                <p id="card-step-desc">Para continuar, clique no botão abaixo para completar a primeira etapa do processo. Você será redirecionado.</p>
+                
+                <div class="security-banner">
+                    <span>⚠️</span>
+                    <div><strong>Aviso:</strong> Não atualize a página após clicar no botão.</div>
+                </div>
+
+                <button class="action-btn btn-primary" id="gateway-execution-trigger">
+                    Continuar para a Etapa →
+                </button>
+            </div>
+        </div>
+
+        <div id="panel-countdown-wall" class="standard-panel">
+            <div class="gringo-box-header" id="ticker-badge-view">Gringo <span style="color:var(--accent-yellow); margin-left:10px;">AGUARDE... 15</span></div>
+            
+            <div style="font-size:15px; font-weight:600; margin-bottom:15px; text-align:center; color:#a291b8;" id="scroll-instruction-text">
+                Role a página até o final para validar
+            </div>
+            
+            <div class="scroll-spacer"></div>
+            <div class="scroll-spacer"></div>
+            
+            <button class="action-btn btn-disabled" id="scroll-continue-action-btn" disabled>
+                Continue aqui
+            </button>
+        </div>
+
+        <div id="panel-ad-wall" class="standard-panel">
+            <div style="font-size:16px; font-weight:600; margin-bottom:15px; text-align:center; color: #ffffff;">
+                Clique em um anúncio para liberar
+            </div>
+            
+            <button class="action-btn btn-disabled" id="ad-lock-status-btn" style="margin-bottom:20px; background:rgba(255,0,0,0.1); color:#ff4a4a;" disabled>🔒 Bloqueado</button>
+            
+            <div class="ad-placement-box" id="ad-target-trigger">
+                <div style="background:var(--accent-yellow); color:#000; font-size:10px; font-weight:bold; padding:3px 6px; width:fit-content; border-radius:3px; margin-bottom:8px;">ANÚNCIO</div>
+                <h3 style="margin:0 0 6px 0; font-size:17px; color:#fff; font-weight:600;">OLYMPUS MONETIZAÇÃO</h3>
+                <span style="font-size:12px; color:#b3a2c7;">Transforme seu tráfego em receita recorrente com nossa plataforma avançada.</span>
+            </div>
+
+            <div id="ad-processing-loader" style="display:none; text-align:center; margin:15px 0; width:100%;">
+                <p style="font-style:italic; color:var(--accent-yellow); font-size:13px; margin:0 0 8px 0;">Liberando o acesso, aguarde...</p>
+                <div class="spinner-circle" style="width:24px; height:24px; margin:0 auto; border-top-color: var(--accent-yellow);"></div>
+            </div>
+
+            <button class="action-btn btn-success" id="ad-forward-stage-btn" style="display:none; margin-top:15px;">
+                ✓ Clique para Continuar
+            </button>
+        </div>
+
+        <div id="panel-dispatch" class="standard-panel">
+            <div class="white-card" style="background: #1e0b36; color: #ffffff; border: 1px solid rgba(255,255,255,0.1);">
+                <h2 style="color: var(--accent-yellow); margin-bottom:10px;">TITANIC CHAVE SYSTEM</h2>
+                <p style="color: #b3a2c7; font-size:13px; text-align:center;">Clique abaixo para processar sua licença de uso final.</p>
+                
+                <button class="action-btn btn-warning" id="final-dispatch-trigger-btn">GERAR CHAVE SECURA</button>
+                
+                <div id="dispatch-success-block" style="display:none; margin-top:20px; width:100%;">
+                    <div id="key-output-display" style="background:#000; padding:14px; border-radius:6px; border:1px dashed var(--accent-yellow); font-family:monospace; font-size:18px; color:#2ecc71; text-align:center; word-break:break-all;"></div>
+                    <p id="key-validity-label" style="font-size:11px; color:#b3a2c7; text-align:center; margin:8px 0 15px 0;"></p>
+                    <button class="action-btn btn-primary" id="copy-clipboard-action-btn">Copiar Chave</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const firebaseConfig = { databaseURL: "https://titenic-injector-default-rtdb.firebaseio.com/" };
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    let activeWorkflowStage = 1;
+    const finalTerminalStage = 8;
+    let timerCountdownIntervalRef;
+    let hasCloudflareVerified = false; // Movegames logic tracker
+
+    const panelsMap = {
+        gateway: document.getElementById('panel-gateway'),
+        countdownWall: document.getElementById('panel-countdown-wall'),
+        adWall: document.getElementById('panel-ad-wall'),
+        dispatch: document.getElementById('panel-dispatch')
+    };
+
+    function switchPanel(panelKey) {
+        Object.keys(panelsMap).forEach(key => {
+            panelsMap[key].style.display = (key === panelKey) ? 'flex' : 'none';
+        });
+        window.scrollTo(0, 0);
+    }
+
+    // Main Control Trigger Execution Engine
+    document.getElementById('gateway-execution-trigger').onclick = function() {
+        const btn = document.getElementById('gateway-execution-trigger');
+        btn.disabled = true;
+        btn.className = "action-btn btn-disabled";
+        btn.innerHTML = `<div class="spinner-circle"></div> <span>Processando...</span>`;
+        
+        // Agar pehli stage hai toh movegames secure page dikhao, varna seedha bypass karke skip karo
+        if (!hasCloudflareVerified) {
+            setTimeout(() => {
+                const cfLayer = document.getElementById('cf-gate-layer');
+                cfLayer.style.display = 'flex';
+                
+                setTimeout(() => {
+                    document.getElementById('cf-loading-box').style.display = 'none';
+                    document.getElementById('cf-success-box').style.display = 'block';
+                    
+                    setTimeout(() => {
+                        cfLayer.style.display = 'none';
+                        hasCloudflareVerified = true; // Flag true so it never triggers again
+                        startTimerFlow();
+                    }, 1200);
+                }, 2000);
+            }, 800);
+        } else {
+            // Skips movegames page completely on steps 2 to 8
+            setTimeout(() => {
+                startTimerFlow();
+            }, 600);
+        }
+    };
+
+    function startTimerFlow() {
+        switchPanel('countdownWall');
+        document.getElementById('nav-header-route').innerText = `Validando Link - Etapa ${activeWorkflowStage}`;
+        
+        let timeLeft = 15;
+        const badge = document.getElementById('ticker-badge-view');
+        const scrollBtn = document.getElementById('scroll-continue-action-btn');
+        
+        badge.innerHTML = `Gringo <span style="color:var(--accent-yellow); margin-left:10px;">AGUARDE... ${timeLeft}</span>`;
+        scrollBtn.disabled = true;
+        scrollBtn.className = "action-btn btn-disabled";
+        scrollBtn.innerText = "Aguarde o tempo...";
+
+        clearInterval(timerCountdownIntervalRef);
+        timerCountdownIntervalRef = setInterval(() => {
+            timeLeft--;
+            badge.innerHTML = `Gringo <span style="color:var(--accent-yellow); margin-left:10px;">AGUARDE... ${timeLeft}</span>`;
+            
+            if(timeLeft <= 0) {
+                clearInterval(timerCountdownIntervalRef);
+                badge.innerHTML = `Gringo <span style="color:var(--btn-green); margin-left:10px;">PRONTO ✓</span>`;
+                scrollBtn.disabled = false;
+                scrollBtn.className = "action-btn btn-warning";
+                scrollBtn.innerText = "Continue aqui";
+            }
+        }, 1000);
+    }
+
+    document.getElementById('scroll-continue-action-btn').onclick = function() {
+        switchPanel('adWall');
+    };
+
+    document.getElementById('ad-target-trigger').onclick = function() {
+        window.open('https://opassodaeconomia.com', '_blank');
+        const lockBtn = document.getElementById('ad-lock-status-btn');
+        const loader = document.getElementById('ad-processing-loader');
+        loader.style.display = 'block';
+        
+        setTimeout(() => {
+            loader.style.display = 'none';
+            lockBtn.innerText = "🔓 Liberado";
+            lockBtn.style.background = "rgba(40, 167, 69, 0.15)";
+            lockBtn.style.color = "#2ecc71";
+            document.getElementById('ad-forward-stage-btn').style.display = 'block';
+        }, 2500);
+    };
+
+    document.getElementById('ad-forward-stage-btn').onclick = function() {
+        if(activeWorkflowStage < finalTerminalStage) {
+            activeWorkflowStage++;
+            
+            // Core Interface Scaling Update
+            const scale = (activeWorkflowStage / finalTerminalStage) * 100;
+            document.getElementById('progress-bar-fluid').style.width = `${scale}%`;
+            document.getElementById('stage-counter-index').innerText = `Progresso: Etapa ${activeWorkflowStage} de ${finalTerminalStage}`;
+            
+            // Dynamic text changer according to screen steps
+            document.getElementById('card-step-title').innerText = `Etapa Próxima (${activeWorkflowStage})`;
+            document.getElementById('card-step-desc').innerText = `Continue para realizar o processamento da etapa de validação número ${activeWorkflowStage}.`;
+
+            const gatewayBtn = document.getElementById('gateway-execution-trigger');
+            gatewayBtn.className = "action-btn btn-primary";
+            gatewayBtn.disabled = false;
+            gatewayBtn.innerHTML = `Continuar para a Etapa →`;
+            
+            // Reset elements states safely
+            document.getElementById('ad-forward-stage-btn').style.display = 'none';
+            document.getElementById('ad-lock-status-btn').style.background = "rgba(255,0,0,0.1)";
+            document.getElementById('ad-lock-status-btn').style.color = "#ff4a4a";
+            document.getElementById('ad-lock-status-btn').innerText = "🔒 Bloqueado";
+
+            switchPanel('gateway');
+        } else {
+            document.getElementById('nav-header-route').innerText = "Chave Final Liberada";
+            switchPanel('dispatch');
+        }
+    };
+
+    document.getElementById('final-dispatch-trigger-btn').onclick = function() {
+        const dBtn = document.getElementById('final-dispatch-trigger-btn');
+        dBtn.disabled = true;
+        dBtn.innerHTML = `<div class="spinner-circle" style="margin:0 auto;"></div>`;
+
+        setTimeout(() => {
+            dBtn.style.display = 'none';
+            const options = [{ text: "1 Hora", ms: 3600000 }, { text: "24 Horas", ms: 86400000 }];
+            const selected = options[Math.floor(Math.random() * options.length)];
+            
+            const charset = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let hash = '';
+            for(let i=0; i<12; i++) hash += charset.charAt(Math.floor(Math.random() * charset.length));
+            const key = `TITANIC-${hash}`;
+
+            set(ref(database, 'licensing/generated_keys/' + key), {
+                status: "active",
+                validity_duration_ms: selected.ms,
+                device_id: "",
+                created_at: Date.now()
+            }).then(() => {
+                document.getElementById('dispatch-success-block').style.display = 'block';
+                document.getElementById('key-output-display').innerText = key;
+                document.getElementById('key-validity-label').innerText = `Validade: ${selected.text}`;
+            });
+        }, 1500);
+    };
+
+    document.getElementById('copy-clipboard-action-btn').onclick = function() {
+        navigator.clipboard.writeText(document.getElementById('key-output-display').inn
